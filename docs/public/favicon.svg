@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="nightSky" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e2456" />
+      <stop offset="55%" stop-color="#111638" />
+      <stop offset="100%" stop-color="#090c22" />
+    </linearGradient>
+    <linearGradient id="moonGold" x1="18" y1="12" x2="46" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffe8a3" />
+      <stop offset="55%" stop-color="#f2bf5e" />
+      <stop offset="100%" stop-color="#d4943a" />
+    </linearGradient>
+    <linearGradient id="starGlow" x1="36" y1="14" x2="50" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#ffd97d" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#nightSky)" />
+  <path
+    d="M36.5 47.5C27.4 47.5 20 40.1 20 31C20 22.8 25.9 16 33.7 14.7C29.4 17.5 26.6 22.4 26.6 28C26.6 36.8 33.7 43.9 42.5 43.9C43.7 43.9 44.9 43.7 46 43.5C43.4 46 40.1 47.5 36.5 47.5Z"
+    fill="url(#moonGold)"
+  />
+  <path
+    d="M42.5 14L44.6 20.4L51 22.5L44.6 24.6L42.5 31L40.4 24.6L34 22.5L40.4 20.4L42.5 14Z"
+    fill="url(#starGlow)"
+  />
+</svg>

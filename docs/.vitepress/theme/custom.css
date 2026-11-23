@@ -1,0 +1,436 @@
+/* Noiria custom theme — midnight indigo & starlight gold accents */
+
+:root {
+  --vp-font-family-base: "BIZ UDPGothic", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI",
+    -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --vp-font-family-mono: "Cascadia Code", "JetBrains Mono", "BIZ UDGothic", ui-monospace,
+    SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Light mode — deep indigo brand + warm amber highlight */
+  --vp-c-brand-1: #3b47a8;
+  --vp-c-brand-2: #4f5cd1;
+  --vp-c-brand-3: #303a8c;
+  --vp-c-brand-soft: rgba(59, 71, 168, 0.12);
+
+  --noiria-gold: #c68621;
+  --noiria-gold-soft: rgba(198, 134, 33, 0.12);
+  --noiria-card-bg: #f8f9fd;
+  --noiria-card-border: rgba(59, 71, 168, 0.14);
+  --noiria-card-shadow: 0 10px 28px rgba(17, 22, 56, 0.08);
+  --noiria-hero-glow: radial-gradient(
+    circle at 50% 50%,
+    rgba(79, 92, 209, 0.24) 0%,
+    rgba(242, 191, 94, 0.14) 48%,
+    rgba(255, 255, 255, 0) 74%
+  );
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(125deg, #27307c 0%, #4f5cd1 52%, #c68621 100%);
+  --vp-home-hero-image-background-image: var(--noiria-hero-glow);
+  --vp-home-hero-image-filter: blur(52px);
+}
+
+.dark {
+  /* Dark mode — starry twilight indigo + luminous starlight gold */
+  --vp-c-bg: #0c0f1d;
+  --vp-c-bg-alt: #080a14;
+  --vp-c-bg-elv: #13182d;
+  --vp-c-bg-soft: #141930;
+
+  --vp-c-brand-1: #8b9dff;
+  --vp-c-brand-2: #a5b4fc;
+  --vp-c-brand-3: #6366f1;
+  --vp-c-brand-soft: rgba(139, 157, 255, 0.16);
+
+  --noiria-gold: #f4c76b;
+  --noiria-gold-soft: rgba(244, 199, 107, 0.14);
+  --noiria-card-bg: #12172c;
+  --noiria-card-border: rgba(165, 180, 252, 0.18);
+  --noiria-card-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+  --noiria-hero-glow: radial-gradient(
+    circle at 50% 50%,
+    rgba(99, 102, 241, 0.34) 0%,
+    rgba(244, 199, 107, 0.2) 48%,
+    rgba(12, 15, 29, 0) 74%
+  );
+
+  --vp-home-hero-name-background: linear-gradient(125deg, #c7d2fe 0%, #8b9dff 48%, #f4c76b 100%);
+}
+
+/* Crisp readability for Japanese prose */
+.vp-doc {
+  line-height: 1.82;
+}
+
+.vp-doc table {
+  display: table;
+  width: 100%;
+}
+
+/* Hero screenshot frame */
+.VPHero .VPImage.image-src {
+  border-radius: 14px;
+  border: 1px solid var(--noiria-card-border);
+  box-shadow: 0 22px 48px rgba(9, 12, 34, 0.35);
+  max-width: 520px;
+  max-height: none;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 960px) {
+  .VPHero .image-container {
+    width: 480px;
+    height: 290px;
+  }
+}
+
+/* Home custom section layout */
+.noiria-home {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 24px 24px 72px;
+}
+
+@media (min-width: 640px) {
+  .noiria-home {
+    padding: 36px 48px 88px;
+  }
+}
+
+@media (min-width: 960px) {
+  .noiria-home {
+    padding: 48px 64px 96px;
+  }
+}
+
+.noiria-section {
+  margin-top: 64px;
+}
+
+.noiria-section-head {
+  margin-bottom: 24px;
+}
+
+.noiria-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--noiria-gold);
+  background: var(--noiria-gold-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.noiria-section-head h2 {
+  margin: 0 0 8px;
+  border-top: none;
+  padding-top: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.noiria-section-head p {
+  margin: 0;
+  color: var(--vp-c-text-2);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Screenshot gallery grid */
+.noiria-gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .noiria-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .noiria-gallery-card.is-wide {
+    grid-column: span 2;
+  }
+}
+
+.noiria-gallery-card {
+  background: var(--noiria-card-bg);
+  border: 1px solid var(--noiria-card-border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.noiria-gallery-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--noiria-card-shadow);
+  border-color: var(--vp-c-brand-1);
+}
+
+.noiria-gallery-card p {
+  margin: 0;
+}
+
+.noiria-gallery-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: 1px solid var(--noiria-card-border);
+}
+
+.noiria-gallery-caption {
+  padding: 14px 18px 16px;
+}
+
+.noiria-gallery-caption strong {
+  display: block;
+  font-size: 15px;
+  color: var(--vp-c-text-1);
+  margin-bottom: 4px;
+}
+
+.noiria-gallery-caption span {
+  display: block;
+  font-size: 13.5px;
+  color: var(--vp-c-text-2);
+  line-height: 1.6;
+}
+
+/* Benchmark KPI strip */
+.noiria-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.noiria-metric-card {
+  background: var(--noiria-card-bg);
+  border: 1px solid var(--noiria-card-border);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.noiria-metric-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+  margin-bottom: 6px;
+}
+
+.noiria-metric-value {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--vp-c-brand-1);
+  letter-spacing: -0.02em;
+}
+
+.noiria-metric-value small {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--noiria-gold);
+  margin-left: 6px;
+}
+
+.noiria-metric-note {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--vp-c-text-2);
+  line-height: 1.5;
+}
+
+/* Ecosystem cards */
+.noiria-eco-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 768px) {
+  .noiria-eco-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.noiria-eco-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--noiria-card-bg);
+  border: 1px solid var(--noiria-card-border);
+  border-radius: 14px;
+  padding: 22px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.noiria-eco-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--noiria-card-shadow);
+  border-color: var(--vp-c-brand-1);
+}
+
+.noiria-eco-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.noiria-eco-title strong {
+  font-size: 18px;
+  color: var(--vp-c-text-1);
+}
+
+.noiria-eco-badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--noiria-gold);
+  background: var(--noiria-gold-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.noiria-eco-desc {
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+  line-height: 1.65;
+  margin: 0 0 16px;
+}
+
+.noiria-eco-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.noiria-eco-links a {
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--vp-c-brand-soft);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.noiria-eco-links a:hover {
+  background: var(--vp-c-brand-1);
+  color: #ffffff;
+}
+
+/* Home CTA band */
+.noiria-cta-band {
+  margin-top: 64px;
+  padding: 28px 30px;
+  border-radius: 16px;
+  border: 1px solid var(--noiria-card-border);
+  background: linear-gradient(
+    135deg,
+    var(--vp-c-brand-soft) 0%,
+    var(--noiria-gold-soft) 100%
+  );
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.noiria-cta-band h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.noiria-cta-band p {
+  margin: 0;
+  color: var(--vp-c-text-2);
+  font-size: 14.5px;
+}
+
+.noiria-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.noiria-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.noiria-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.noiria-btn-primary {
+  background: var(--vp-c-brand-1);
+  color: #ffffff !important;
+}
+
+.noiria-btn-secondary {
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1) !important;
+  border: 1px solid var(--noiria-card-border);
+}
+
+/* Wiki card grid on /wiki/ */
+.wiki-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin: 18px 0 28px;
+}
+
+@media (min-width: 640px) {
+  .wiki-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.wiki-card {
+  display: block;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--noiria-card-border);
+  background: var(--noiria-card-bg);
+  text-decoration: none !important;
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.wiki-card:hover {
+  border-color: var(--vp-c-brand-1);
+  transform: translateY(-2px);
+  box-shadow: var(--noiria-card-shadow);
+}
+
+.wiki-card strong {
+  display: block;
+  font-size: 15.5px;
+  color: var(--vp-c-text-1);
+  margin-bottom: 4px;
+}
+
+.wiki-card span {
+  display: block;
+  font-size: 13.5px;
+  color: var(--vp-c-text-2);
+  line-height: 1.55;
+}
