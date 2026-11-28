@@ -110,7 +110,7 @@ Noiria は 2 つの TypeScript 実行エンジンを切り替えて動かせま�
 
 | エンジン | 実装 | 既定の用途 | 特徴 |
 | --- | --- | --- | --- |
-| **`tsint`** | 完全自作 TypeScript インタプリタ ([`ChanyaVRC/tsint`](https://github.com/ChanyaVRC/tsint)) | **配布ビルド (`dist`) の既定** | V8 / tokio 非依存。単一 OS スレッドの独自タイマーヒープ＋入力ポーリングで動作し、配布バイナリが数 MB 級と軽量 |
+| **`tsint`** | 完全自作 TypeScript インタプリタ ([`ChanyaVRC/tsint`](https://github.com/ChanyaVRC/tsint) `v0.2.0`) | **配布ビルド (`dist`) の既定** | `#![forbid(unsafe_code)]`・V8 / tokio 非依存。`v0.2.0` で **3.15 倍高速化**・`ObjData` 120→64B / ピークライブヒープ **-30.5%**、GC ルート保護・組み込み `instanceof`・反復的 `Drop`・`set_random_fn`・再帰/確保上限など堅牢化済み。単体バイナリがさらに小型 |
 | **`v8`** | `deno_core` (V8) + `deno_ast` | 開発ビルドの既定 | 既存の参照実装。並走検証やフル JS 機能の確認に利用 |
 
 ### 切り替え方法

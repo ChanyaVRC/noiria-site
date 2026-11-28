@@ -22,7 +22,7 @@
   </a>
   <a class="wiki-card" href="./modern-ui">
     <strong>モダン UI・タイトル・ギャラリー</strong>
-    <span>ui: "modern" の特徴、タイトル画面・選択肢ボタン・常設システムボタン・セーブ/ロード・設定・CG ギャラリー。</span>
+    <span>ui: "modern" の特徴、フル HD / 任意解像度スケーリング、タイトル画面・選択肢ボタン・常設システムボタン・セーブ/ロード・CG ギャラリー。</span>
   </a>
   <a class="wiki-card" href="./audio-video">
     <strong>音声・動画ガイド</strong>

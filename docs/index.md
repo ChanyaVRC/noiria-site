@@ -18,7 +18,7 @@ hero:
       text: Wiki を読む
       link: /wiki/
     - theme: alt
-      text: ダウンロード (v0.1.0)
+      text: ダウンロード (v0.2.0)
       link: https://github.com/ChanyaVRC/noiria/releases
 
 features:
@@ -27,19 +27,19 @@ features:
     details: KAG 互換 151 タグ＋型安全な TS API で、文章中心の作品から凝った演出まで自在に記述。
   - icon: ✨
     title: すぐ使えるモダン UI
-    details: 全幅グラデーション帯・中央選択肢・専用タイトル・カード式セーブ/ロード・CG ギャラリーを標準搭載。
+    details: 全幅グラデーション帯・中央選択肢・専用タイトル・カード式セーブ/ロード・CG ギャラリーを標準搭載。フル HD (1920×1080) 含む任意解像度の比率スケーリングに対応。
   - icon: ⚡
     title: 圧倒的に高速・省メモリ
-    details: AVX2/SSE2 SIMD で 720p 合成 0.174 ms/frame。.pak・OGG/WAV・VP9 動画はすべてストリーミング読み込み。
+    details: AVX2/SSE2 SIMD で 720p 合成 0.174 ms/frame、Vorbis IMDCT 212 倍高速化、ピークメモリ -32.6%。.pak・音声・VP9 動画はすべてストリーミング読み込み。
   - icon: 🦀
     title: ゼロ依存の自作コア
-    details: TS インタプリタ (tsint)・VP9 動画 (vp9dec)・Vorbis・TTF ラスタライザまで Rust で内製し、軽量単体バイナリを実現。
+    details: TS インタプリタ (tsint v0.2.0)・VP9 動画 (vp9dec v0.2.0)・Vorbis・TTF ラスタライザまで Rust で内製し、より小型・安全な単体バイナリを実現。
   - icon: 📦
     title: ワンコマンド配布パッケージ
     details: noiria-export でアセットを ChaCha20 暗号化 .pak にまとめ、Windows / Linux 向け実行ファイルを即生成。
   - icon: 🧪
     title: テスト & 自動検証に対応
-    details: ヘッドレス --autotest で全ルート・CG・UI の自動スクリーンショット検証が可能。
+    details: ヘッドレス --autotest で全ルート・CG・UI の自動スクリーンショット検証が可能（v0.2.0 で 44.8 倍高速化）。
 ---
 
 <div class="noiria-home">
@@ -216,9 +216,11 @@ x86_64 AVX2/SSE2 SIMD 合成カーネルと全面的なストリーミング I/O
 | 領域 | 仕組み・実測 |
 | --- | --- |
 | **合成カーネル** | 1280×720 4 レイヤ合成 **0.174 ms/frame**（AVX2/SSE2/SSSE3 実行時自動選択＋厳密スカラーフォールバック） |
+| **省メモリ & 配布バイナリ (v0.2.0)** | ピークメモリ **-32.6%** 削減、`dist` バイナリのさらなる小型化。フルコードベースレビュー（N-1〜N-11・動画ループガード）で安全性も強化 |
+| **TS 実行 & 自動検証 (v0.2.0)** | `tsint v0.2.0` で **3.15 倍高速化**・ピークライブヒープ **-30.5%**。ヘッドレス `--autotest` は **44.8 倍高速化** |
 | **暗号化 `.pak` I/O** | ファイル seek 型オンデマンド読込（`pread` / `seek_read`）。アーカイブ全体を RAM に展開しない |
-| **音声再生** | OGG (Vorbis) / WAV を固定メモリでストリーミングデコード（シームレスループ・O(1) seek 対応） |
-| **動画再生** | AVI (MJPEG) / IVF (VP9) を `Read + Seek` ストリーミング再生し、RGBA バッファを再利用 |
+| **音声再生 (v0.2.0)** | OGG (Vorbis) / WAV を固定メモリでストリーミングデコード（Vorbis IMDCT **212 倍高速化**・シームレスループ・O(1) seek 対応） |
+| **動画再生 (v0.2.0)** | AVI (MJPEG) / IVF (VP9) を `Read + Seek` ストリーミング再生。`vp9dec v0.2.0` で **4.36 倍高速化**・ピークヒープ **-46〜50%**（315/315 ビット完全一致） |
 | **画像キャッシュ** | バイト上限付き LRU キャッシュ（UI 64 MiB / インライン画像 16 MiB）で再デコードを防止 |
 
 </section>
@@ -237,10 +239,10 @@ Noiria は外部ランタイムや巨大な C ライブラリに頼らず、純 
     <div>
       <div class="noiria-eco-title">
         <strong>Noiria</strong>
-        <span class="noiria-eco-badge">v0.1.0</span>
+        <span class="noiria-eco-badge">v0.2.0</span>
       </div>
       <p class="noiria-eco-desc">
-        Rust 製ネイティブコア＋KAG 互換 151 タグ＋モダン UI＋ChaCha20 暗号化配布ツールを備えたノベルゲームエンジン本体。
+        Rust 製ネイティブコア＋KAG 互換 151 タグ＋フル HD / 任意解像度スケーリング対応モダン UI＋ChaCha20 暗号化配布ツールを備えたノベルゲームエンジン本体。v0.2.0 でピークメモリ -32.6%、Vorbis 212 倍・autotest 44.8 倍高速化、Win32/X11 キーマッピング修正・安全性レビュー反映。
       </p>
     </div>
     <div class="noiria-eco-links">
@@ -254,10 +256,10 @@ Noiria は外部ランタイムや巨大な C ライブラリに頼らず、純 
     <div>
       <div class="noiria-eco-title">
         <strong>tsint</strong>
-        <span class="noiria-eco-badge">0.1.0</span>
+        <span class="noiria-eco-badge">0.2.0</span>
       </div>
       <p class="noiria-eco-desc">
-        完全自作の純 Rust TypeScript インタプリタ。V8 や tokio に依存せず、配布バイナリを数 MB 級に抑えます。
+        完全自作の純 Rust TypeScript インタプリタ（<code>#![forbid(unsafe_code)]</code>）。v0.2.0 で 3.15 倍高速化・ObjData 120→64B / ピークライブヒープ -30.5%・GC ルート保護や反復的 Drop ほか T-1〜T-29 の堅牢化を実施。
       </p>
     </div>
     <div class="noiria-eco-links">
@@ -271,10 +273,10 @@ Noiria は外部ランタイムや巨大な C ライブラリに頼らず、純 
     <div>
       <div class="noiria-eco-title">
         <strong>vp9dec</strong>
-        <span class="noiria-eco-badge">0.1.2</span>
+        <span class="noiria-eco-badge">0.2.0</span>
       </div>
       <p class="noiria-eco-desc">
-        依存クレートゼロの純 Rust VP9 ビデオデコーダ。WebM 公式コンフォーマンスベクタで全フレーム MD5 一致済み。
+        依存クレートゼロの純 Rust VP9 ビデオデコーダ。v0.2.0 で 4.36 倍高速化・MiInfo 96→24B / packed u8 DPB / ゼロコピータイルワーカーでピークヒープ -46〜50%、AVX2・スカラーともに公式ベクタ 315/315 ビット完全一致。
       </p>
     </div>
     <div class="noiria-eco-links">

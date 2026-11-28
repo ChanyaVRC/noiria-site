@@ -65,7 +65,7 @@ shot title_01                            # <out>/title_01.png を保存
 repeat 20 { click 1150 600 ; wait 400 }  # 1 行完結の繰り返し（入れ子可）
 ```
 
-- `--autotest-fast`: 16 ms の実時間スリープを省き仮想時間だけ高速進行します（V8 / `tsint` 間で全 PNG がビット一致します）。
+- `--autotest-fast`: 16 ms の実時間スリープを省き仮想時間だけ高速進行します（V8 / `tsint` 間で全 PNG がビット一致します。`v0.2.0` では自動テスト実行が **44.8 倍高速化** されています）。
 - `--save-dir <dir>`（または環境変数 `NOIRIA_SAVE_DIR`）: 実ユーザーのセーブディレクトリを汚さないよう、自動テストでは必ず空の一時ディレクトリを指定してください。
 
 ## Linux / WSL2 での開発と検証
@@ -100,7 +100,7 @@ wsl -e bash -lc "bash /mnt/c/Users/<you>/Documents/BuildSoft/noiria/scripts/wsl-
 
 ## ローカルの `tsint` / `vp9dec` を並行開発する (`[patch.crates-io]`)
 
-`Cargo.toml` は通常 crates.io 公開版の `tsint`（`0.1.0`）および `vp9dec`（`0.1.2`）を参照しています。手元の sibling リポジトリに変更を加えて Noiria 側で即座にテストしたい場合は、`.cargo/config.toml`（またはワークスペース `Cargo.toml` 末尾、コミットしないこと）に `[patch.crates-io]` を追加します。
+`Cargo.toml` は通常 crates.io 公開版の `tsint`（`0.2.0`）および `vp9dec`（`0.2.0`）を参照しています。手元の sibling リポジトリに変更を加えて Noiria 側で即座にテストしたい場合は、`.cargo/config.toml`（またはワークスペース `Cargo.toml` 末尾、コミットしないこと）に `[patch.crates-io]` を追加します。
 
 ```toml
 [patch.crates-io]

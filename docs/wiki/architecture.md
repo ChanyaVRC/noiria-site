@@ -66,16 +66,42 @@ Noiria は「**外部ランタイム不要・最小依存・高速かつ省メ�
    - `UiCaches::images`（**64 MiB 上限**）で `Arc<Pixmap>` を共有し、立ち絵や背景の再デコードを回避。
    - `TextEngine::image_cache`（**16 MiB 上限**）で `[graph]` インライン画像をキャッシュ。
 
+## v0.2.0 の高速化・省メモリ・安全性強化
+
+`v0.2.0` では Noiria 本体・`tsint`・`vp9dec` の 3 クレート全体にわたる大規模最適化、Rust コードベースのリファクタリング、および Claude Fable による全コードベースレビューの修正を反映しています。
+
+### Noiria `v0.2.0`
+
+- **フル HD (1920×1080) & 任意解像度の比率スケーリング**: KAG UI 全体を論理解像度へ比例スケーリングし、720p 以外の解像度でもレイアウトが破綻しない設計へ刷新。
+- **Win32 / X11 キーマッピング修正**: ナビゲーション・編集・ファンクションキーの対応漏れ・差異を両プラットフォームで統一修正。
+- **高速化**: ヘッドレス `--autotest` を **44.8 倍高速化**、Vorbis IMDCT を **212 倍高速化**。
+- **省メモリ & 小型化**: ピークメモリ使用量を **-32.6%** 削減し、`dist` 配布バイナリもさらに小型化。Rust スキル指針に沿った構造リファクタリングも実施。
+- **安全性レビュー修正**: Claude Fable による全コードベースレビュー指摘（**N-1〜N-11**）と動画ループガードを修正。
+- **エコシステム更新**: 依存クレートを `tsint 0.2.0`・`vp9dec 0.2.0` へ更新。
+
+### `tsint v0.2.0` (crates.io)
+
+- **3.15 倍高速化** & **`#![forbid(unsafe_code)]`**: 純安全な Rust コードのみで高速実行を実現。
+- **大幅なヒープ削減**: `ObjData` を **120→64 バイト** へ縮小し、ピークライブヒープを **-30.5%** 削減。
+- **Fable レビュー修正 (T-1〜T-29)**: GC ルート保護、組み込み型 `instanceof`、スタックオーバーフローを防ぐ反復的 `Drop`、決定論テスト向けの `set_random_fn`、再帰・メモリ確保上限の導入など。
+
+### `vp9dec v0.2.0` (crates.io)
+
+- **4.36 倍高速化** & **`MaybeUninit` UB 修正**: 高速化と同時に未定義動作の芽を根絶。
+- **ピークヒープ -46〜50% 削減**: `MiInfo` の **96→24 バイト** 縮小、packed `u8` DPB、ゼロコピータイルワーカーによる大幅なメモリ削減。
+- **Fable レビュー修正 (V-1〜V-10)**: `DecoderLimits` によるデコード上限、`test-support` の健全性ゲート、VP9 仕様 §9.2.3 末尾ゼロパディング対応、スレッド生成失敗時の安全なシングルスレッドフォールバック。
+- **厳密な互換性**: AVX2・スカラー実装ともに公式テストベクタ **315/315 ビット完全一致**。
+
 ## 自作コア & 外部エコシステムクレート
 
 外部依存は 1 モジュール 1 依存に隔離しつつ、主要機能のほぼすべてを純 Rust で自作しています。
 
 | コンポーネント | 実装場所 / クレート | 概要 |
 | --- | --- | --- |
-| **TS インタプリタ** | [`tsint` (0.1.0)](https://crates.io/crates/tsint) | 独自パーサ・バイトコード VM・GC を備えた純 Rust TypeScript インタプリタ（tokio 非依存） |
-| **VP9 デコーダ** | [`vp9dec` (0.1.2)](https://crates.io/crates/vp9dec) | 依存クレートゼロの純 Rust VP9 デコーダ（SIMD 最適化・WebM 公式テストベクタ全フレーム MD5 一致） |
+| **TS インタプリタ** | [`tsint` (0.2.0)](https://crates.io/crates/tsint) | `#![forbid(unsafe_code)]` の純 Rust TypeScript インタプリタ（3.15 倍高速化・`ObjData` 120→64B / ピークライブヒープ -30.5%・T-1〜T-29 堅牢化・tokio 非依存） |
+| **VP9 デコーダ** | [`vp9dec` (0.2.0)](https://crates.io/crates/vp9dec) | 依存クレートゼロの純 Rust VP9 デコーダ（4.36 倍高速化・ピークヒープ -46〜50%・V-1〜V-10 堅牢化・AVX2/スカラーともに 315/315 ビット完全一致） |
 | **PNG / JPEG / DEFLATE** | `noiria-core/src/codec/` | PNG (DEFLATE/inflate/CRC32)・ベースライン JPEG・AVI/MJPEG を完全自作 |
-| **OGG Vorbis / WAV / wav-flac** | `noiria-core/src/codec/` | RFC 3533 & Vorbis I 仕様書に基づくクリーンルーム Vorbis デコーダ、WAV・可逆 wav-flac |
+| **OGG Vorbis / WAV / wav-flac** | `noiria-core/src/codec/` | RFC 3533 & Vorbis I 仕様書に基づくクリーンルーム Vorbis デコーダ（`v0.2.0` で IMDCT 212 倍高速化）、WAV・可逆 wav-flac |
 | **TTF パーサ & ラスタライザ** | `noiria-core/src/font/` & `text.rs` | TTF/TTC 解析・16 分割サブスキャンライン AA ラスタライザ・LRU グリフキャッシュ・日本語禁則処理 |
 | **暗号化 `.pak` (NPK1)** | `noiria-core/src/crypto/` & `pak.rs` | 自作 ChaCha20 ストリーム暗号＋CRC32 検証 |
 | **WebP ロスレス** | `noiria-core/src/codec/webp.rs` | `image-webp`（純 Rust・`#![forbid(unsafe_code)]`）を 1 モジュールに隔離して使用 |
